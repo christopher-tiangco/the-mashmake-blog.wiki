@@ -55,7 +55,7 @@
 
 - Launch Types
   - AWS has the capability to launch tasks on EC2-backed instances, serverless compute platforms (aka Fargate) or external compute instances (e.g. on-premise).
-  - In this POC, we've chosen EC2 as the backing infrastructure as research suggested that Fargate is an expensive option due to the convenience it provides.
+  - In this POC, EC2 was the chosen backing infrastructure as research suggested that Fargate is an expensive option due to the convenience it provides.
 <br />
 
 - ECS Service
