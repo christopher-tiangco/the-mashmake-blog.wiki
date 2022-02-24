@@ -110,7 +110,7 @@ NOTE: The network mode chosen for the ECS Cluster setup is `awsvpc` and by defau
     - Name = `devactivityright-nat-gateway`
     - Subnet = `activityright-vpc-ecs-pub-subnet1`
     - Connectivity type = **Public**
-    - Elastic IP = <select an available EIP>
+    - Elastic IP = (select an available EIP)
   - Click **Create NAT gateway.**
     - NOTE: This may take some time to get activated.
 - On the left nav menu, click **Route Tables** then **Create route table.**
