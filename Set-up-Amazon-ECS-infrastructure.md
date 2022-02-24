@@ -301,7 +301,7 @@ NOTE: The steps below were done using the "classic" AWS console experience.
 - Click the **Capacity Providers** tab.
   - Set the following
     - Capacity provider name = `devactivityright-capacity-provider-1`
-    - Auto Scaling group = <the name of the Autoscaling Group created when the cluster was created above>
+    - Auto Scaling group = (the name of the Autoscaling Group created when the cluster was created above)
     - Target capacity = `100%`
     - Managed termination protection = Disabled
       - NOTE: If an EC2 container instance doesn't have any tasks running, it should be scaled back in to save costs.
