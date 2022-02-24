@@ -45,7 +45,7 @@
 <br />
 
 - awsvpcTrunking
-  - This addresses the limitation of the "one ENI per task per host" issue mentioned above.
+  - This addresses the "limited number of ENIs" issue mentioned above.
     - NOTE: Arguably, maintaining lots of EC2 hosts running at any point in time can prevent the issue where a task couldn't get provisioned due to insufficient ENIs. However, that could get really costly and potentially wasted resources, especially for hosts not being utilized at all times. In short, AWS doesn't have an "autoscaling policy for ENIs".
   - When enabled for the AWS account, two ENIs are created for every EC2 host that gets created. One ENI is for host-level networking. The other (the trunk ENI) would be the "trunk" for all the additional "branch" ENIs that get created.
     - NOTE: Enabling this is applied to all the ECS clusters.
