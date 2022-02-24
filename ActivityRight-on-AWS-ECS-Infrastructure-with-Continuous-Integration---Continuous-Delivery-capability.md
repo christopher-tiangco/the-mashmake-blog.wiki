@@ -15,6 +15,7 @@ The next step is to be able to deploy these containers into our staging/producti
 ## The Project
 This is a proof-of-concept (POC) project to demonstrate two major ideas: Deployment of software into an AWS container infrastructure (Orchestration) and automating the different stages that lead to its release (CI/CD).
 The software being deployed is NOT an actual TransACT product. Instead, it's a simple webpage rendered by the same tech stack that currently runs ActivityRight in production. The tech stack configuration and a few software dependencies (e.g. app frameworks) were also borrowed from the production environment so that this project can be used as the foundation (starting point) for the new "containerized" infrastructure that ActivityRight will be migrated to.
+<br />
 
 ### Environment/Infrastructure components
 - Docker
@@ -52,7 +53,7 @@ The software being deployed is NOT an actual TransACT product. Instead, it's a s
 
 - Amazon Cloudwatch
   - Monitoring service for AWS resources. It collects operational data in the form of logs, metrics, and events.
-
+<br />
 
 ### CI / CD components
 - GitHub Actions
@@ -87,7 +88,7 @@ The software being deployed is NOT an actual TransACT product. Instead, it's a s
     - This strategy works well with deployments of monolith applications or a single microservice with strict backwards compatibility.
     - ActivityRight's architecture, however, is different such that the tech stack and software components are spread out to multiple containers with tight dependencies (i.e. frontend needs to talk to a PHP backend API on one container and to a NodeJS backend API on another container). In addition, ActivityRight's software releases usually have code (and sometimes configuration) changes that span across these tech stacks and components without strict backwards compatibility. If a major (breaking) change on any of the components suddenly goes online before the other dependent components, a downtime is likely going to occur.
     - With the Blue/Green deployment strategy, downtime scenarios can be minimized by providing one last opportunity for the application to be verified and tested prior to receiving production traffic.
-
+<br />
 
 ### Application tech stack
 - PHP 7.4 w/ Laravel 5.5 and Nginx 1.18
@@ -102,7 +103,7 @@ The software being deployed is NOT an actual TransACT product. Instead, it's a s
 
 - Nginx 1.21
   - Used as the HTTP server for the frontend.
-
+<br />
 
 ### Prerequisites
 - A domain registered at **Amazon Route53.**
@@ -117,14 +118,14 @@ The software being deployed is NOT an actual TransACT product. Instead, it's a s
   - Docker CLI
   - Checked-out Git repository of this project
 - Access to EC2 keypairs used. This can be found at https://bit.ly/3Hg8GLu
-
+<br />
 
 ### Steps for building the POC
 - Set up Amazon Elastic Container Registry (ECR) repository
 - Set up Amazon ECS infrastructure
 - Set up Amazon CodeBuild
 - Using GitHub Actions, Amazon ECR/CodeBuild/ECS to trigger Continuous Integration / Continuous Deployments (CI/CD)
-
+<br />
 
 ### Additional Notes
 - This POC was done in the Canada AWS region `ca-central-1` using the same `activityright-vpc` VPC of the current production infrastructure. Careful steps were taken not to tamper any existing VPC components and AWS resources being used by the current production infrastructure.
