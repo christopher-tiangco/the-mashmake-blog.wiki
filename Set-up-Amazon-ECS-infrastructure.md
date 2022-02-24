@@ -315,7 +315,7 @@ NOTE: The steps below were done using the "classic" AWS console experience.
   - It's important to appropriately set the **Minimum capacity** to minimize "cold starts" (i.e. set Autoscaling Group Min. capacity > 0).
 <br />
 
-### Upload the container images for** `frontend`, `backend-laravel` and `backend-nodejs` to Amazon ECR
+### Upload the container images for `frontend`, `backend-laravel` and `backend-nodejs` to Amazon ECR
 NOTE: Setting up an ECS Service requires a Task Definition pointing to a container image from a registry. This step is just for uploading the "initial" container images.
 
 - Launch a Bash terminal and navigate to this POC's Git project repository.
