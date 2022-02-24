@@ -67,7 +67,7 @@
   - Click **New repository secret.**
   - Enter the secret name identifier (e.g. `AWS_ACCESS_KEY` ) and the value.
   - NOTE: Once it's stored, the value can no longer be viewed.
-- To access this in the workflow, use GitHub Actions "string interpolation" syntax and the `secrets` object (e.g. `${{ secrets._your_secret_name_ }}` )
+- To access this in the workflow, use GitHub Actions "string interpolation" syntax and the `secrets` object (e.g. `${{ secrets.your-secret-name }}` )
 - IMPORTANT: Secrets CANNOT be passed from one job to another nor printed out on any command. GitHub Actions masks all these data for security reasons.
 <br />
 
