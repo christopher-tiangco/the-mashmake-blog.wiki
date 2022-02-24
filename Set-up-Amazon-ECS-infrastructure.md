@@ -329,7 +329,7 @@ NOTE: Setting up an ECS Service requires a Task Definition pointing to a contain
     - `docker push your-ECR-registry-name/demo-github-aws-ci-cd:laravel-base`
     - `docker build -t your-ECR-registry-name/demo-github-aws-ci-cd:laravel-initial -f ci-cd/laravel-release.dockerfile .`
     - `docker push your-ECR-registry-name/demo-github-aws-ci-cd:laravel-initial`
-  - Build the "initial" `backend-nodejs` container image then push it to **Amazon ECR**
+- Build the "initial" `backend-nodejs` container image then push it to **Amazon ECR**
     - `docker build -t your-ECR-registry-name/demo-github-aws-ci-cd:node-initial -f ci-cd/node-release.dockerfile .`
     - `docker push your-ECR-registry-name/demo-github-aws-ci-cd:node-initial`
 <br />
