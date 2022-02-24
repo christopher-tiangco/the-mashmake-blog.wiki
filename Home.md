@@ -124,7 +124,7 @@ The software being deployed is NOT an actual TransACT product. Instead, it's a s
 <br />
 
 ### Steps for building the POC
-- [Set up Amazon Elastic Container Registry (ECR) repository](https://github.com/christopher-tiangco/the-mashmake-blog/wiki/Set-up-Amazon-Elastic-Container-Registry-(ECR)-repository)
+- Set up Amazon Elastic Container Registry (ECR) repository
 - Set up Amazon ECS infrastructure
 - Set up Amazon CodeBuild
 - Using GitHub Actions, Amazon ECR/CodeBuild/ECS to trigger Continuous Integration / Continuous Deployments (CI/CD)
