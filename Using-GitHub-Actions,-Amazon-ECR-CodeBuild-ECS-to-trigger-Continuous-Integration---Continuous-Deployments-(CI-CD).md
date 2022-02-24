@@ -160,4 +160,4 @@
     - On the left nav menu, select **Deployments** under **Deploy.**
     - Find the deployments with the `Ready` status and view the details for each on their own browser tabs.
     - Click **Reroute traffic** for each deployment.
-- Make sure all the sites above (including the ones that use the port `8443` ) are now pointing to the latest incremented version.
+  - Make sure all the sites above (including the ones that use the port `8443` ) are now pointing to the latest incremented version.
