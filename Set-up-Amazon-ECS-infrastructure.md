@@ -372,7 +372,7 @@ NOTE: Setting up an ECS Service requires a Task Definition pointing to a contain
     - Set the following fields:
       - **Task Definition** = (selected one of the names of the task definitions  (e.g. frontend) that were created previously)
       - **Cluster** = `devactivityright`
-      - **Service name** = <set according to the task definition name but suffixed with `-svc` (e.g. backend-nodejs-svc)>
+      - **Service name** = (set according to the task definition name but suffixed with `-svc` (e.g. backend-nodejs-svc))
       - **Number of tasks** = `1`
       - Under **Deployments**, set **Service role for CodeDeploy** to the role created above `codedeploy-devactivityright-service-role`
       - Click **Next step**
