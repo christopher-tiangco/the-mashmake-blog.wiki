@@ -32,7 +32,7 @@
   - **Automatic Deployment - CI/CD Demo via GitHub Actions and ECR/CodeBuild/ECS** `.github/workflows/ci-cd.yml`
     - This is the complete CI/CD workflow for the POC.
     - For now, it is recommended to be used ONLY for non-production environments as it automatically deploys a new release at the end.
-  - Manual Deployment - CI/CD Demo via GitHub Actions and ECR/CodeBuild/ECS** `.github/workflows/manual-prod-deploy.yml`
+  - **Manual Deployment - CI/CD Demo via GitHub Actions and ECR/CodeBuild/ECS** `.github/workflows/manual-prod-deploy.yml`
     - This is similar to the automatic deployment above except that it DOES NOT proceed with the rerouting of production traffic. In other words, it ends with the **Green Stage** (as per the diagram above).
     - This is the recommended workflow when there's a need for a release approval process, manual testing, or any other use cases where a "manual release" is required.
 - Since this is just a POC, it certainly can be further improved with additional integrations and processes.
