@@ -16,7 +16,7 @@
       - Repository = **Connect with a GitHub personal access token**
         - NOTE: If previously connected to GitHub, select **Repository in my GitHub account** above instead.
       - Set the **GitHub Personal access token** then click **Save token.**
-      - Repository URL = <the repository URL of this POC>
+      - Repository URL = (the repository URL of this POC)
     - Under **Environment**
       - Operating system = **Amazon Linux 2**
       - Runtime  = **Standard**
