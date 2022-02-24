@@ -370,7 +370,7 @@ NOTE: Setting up an ECS Service requires a Task Definition pointing to a contain
     - Scroll back up on the screen and clicked **Switch to capacity provider strategy.**
       - NOTE: At this point, the **Deployment type** should remain in **Blue/green deployment** and the radio button should still be greyed out.
     - Set the following fields:
-      - **Task Definition = <**selected one of the names of the task definitions  (e.g. frontend) that were created previously>
+      - **Task Definition** = (selected one of the names of the task definitions  (e.g. frontend) that were created previously)
       - **Cluster** = `devactivityright`
       - **Service name** = <set according to the task definition name but suffixed with `-svc` (e.g. backend-nodejs-svc)>
       - **Number of tasks** = `1`
