@@ -104,7 +104,7 @@
     - Use GitHub Actions "string interpolation" syntax. (e.g. `${{ needs.job1.outputs.keyName }}` )
       - In the example above, `job1` has an `outputs` declaration for `keyName`
 - A step can be identified using a `name` and `id` but subsequent steps can only refer to it using the `id` .
-- A step can execute GitHub Actions by using the `uses` parameter.
+- A step can execute 3rd party GitHub Actions by using the `uses` parameter.
 - A step can execute a command in the job runner using the `run` parameter.
 - A step can use the output of a program (e.g. shell script) that's run on a preceding step. To illustrate:
   - `job1` has `step1` and `step2`
