@@ -35,15 +35,13 @@
     - addresses the limitation of **host mode** through "dynamic" port mappings via a "virtual network bridge".
     - with this mode, multiple containers exposing the same port can coexist on the same host. However, the host would then need to expose dynamic/random ports for ingress then the "virtual bridge" takes care of routing to the containers. All traffic is then coming into the same port from the containers' perspective.
     - Drawback: A separate "discovery mechanism" is needed in order for ingress to reach its intended target. In other words, a client or service that needs to communicate to another service may have to go through several resources (e.g. Load balancer / Target Groups and Cloud Map service) which could introduce another layer of complexity.
-<br />
-
-- awsvpc
-  - each task (container) has its own Elastic network interface (ENI) and receives its own unique private IP in the VPC. These ENIs are then attached to the tasks' hosts.
-  - with this mode, the task's network interface is completely separate from the ENI that its host uses. This allows the ECS containers more networking flexibility and control.
-  - this is the network mode chosen for the POC as AWS recommends it as suited for most ECS use cases. Also, this is the only network mode available when using Fargate-backed infrastructure.
-  - Drawbacks:
-    - There are limits on the number of ENIs that can be attached to a task's host. In other words, the number of tasks that can be placed into the host is equal to the number of ENIs that can be attached to that host. **Awsvpc ENI trunking** solves this limitation (see below).
-    - Containers in this network mode DO NOT have outbound internet access.  To solve this, containers must be placed into a private subnet that routes outbound traffic to a VPC NAT Gateway residing on a public subnet (see steps for setting up the ECS Cluster network below).
+  - awsvpc
+    - each task (container) has its own Elastic network interface (ENI) and receives its own unique private IP in the VPC. These ENIs are then attached to the tasks' hosts.
+    - with this mode, the task's network interface is completely separate from the ENI that its host uses. This allows the ECS containers more networking flexibility and control.
+    - this is the network mode chosen for the POC as AWS recommends it as suited for most ECS use cases. Also, this is the only network mode available when using Fargate-backed infrastructure.
+    - Drawbacks:
+      - There are limits on the number of ENIs that can be attached to a task's host. In other words, the number of tasks that can be placed into the host is equal to the number of ENIs that can be attached to that host. **Awsvpc ENI trunking** solves this limitation (see below).
+      - Containers in this network mode DO NOT have outbound internet access.  To solve this, containers must be placed into a private subnet that routes outbound traffic to a VPC NAT Gateway residing on a public subnet (see steps for setting up the ECS Cluster network below).
 <br />
 
 - awsvpcTrunking
