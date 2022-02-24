@@ -1,3 +1,6 @@
+# ActivityRight on AWS ECS Infrastructure with Continuous Integration   Continuous Delivery capability
+
+
 ## The Problem
 Currently, ActivityRight's AWS infrastructure is incapable of auto-scaling due to its deployment strategy. It uses Envoyer ([https://envoyer.io](https://envoyer.io/)) for zero-downtime deployments and makes it really easy, convenient, and safe to deploy the application. The issue however is that, newly created EC2 instances in ActivityRight’s cluster MUST be manually registered into Envoyer. Likewise, terminated instances in the cluster do not get deregistered from Envoyer. This manual intervention renders ActivityRight's auto-scaling setup ineffective without resorting to writing complex automation scripts.
 
