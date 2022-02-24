@@ -53,8 +53,9 @@
   - To trigger the workflow on these events, edit the workflow's `on` section and specify the event and the Git branch that would be receiving that event.
     - For a list of GitHub events, see https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows
   - For example, to trigger the workflow on a `push` event
+    - Checkout the target-branch
     - Ensure that the `push` and `branches: [ target-branch ]` are set at the `on` section of the workflow file.
-    - Checkout the target-branch, make some changes to it then commit/push the changes.
+    - Make some changes to any files then commit/push the changes.
     - Go to the **Actions** tab of the project to see the workflow execution in realtime.
 <br />
 
