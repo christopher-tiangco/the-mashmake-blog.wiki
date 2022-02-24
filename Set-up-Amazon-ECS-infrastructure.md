@@ -252,15 +252,9 @@ NOTE: This POC uses the Blue/Green Deployment strategy via **Amazon CodeDeploy**
   - When container instances do not have ENI trunking, launching many tasks into these hosts would usually fail. For these tasks' ECS Service, under **Events tab**, the errors would look like this: `service _service_name_ was unable to place a task because no container instance met all of its requirements. The closest matching container-instance _container_id_ encountered error "RESOURCE:ENI".`
   - When this occurs
     - Check the steps above to make sure AWSVPC Trunking is enabled.
-      - Alternatively, run the following command in the terminal to see if there are any containers that have ENI trunking enabled (which would mean the settings above is correctly set):
-```
-aws ecs list-attributes --target-type container-instance --attribute-name ecs.awsvpc-trunk-id --cluster your-cluster-name --region your-aws-region
-```
+      - Alternatively, run the following command in the terminal to see if there are any containers that have ENI trunking enabled (which would mean the settings above is correctly set): `aws ecs list-attributes --target-type container-instance --attribute-name ecs.awsvpc-trunk-id --cluster your-cluster-name --region your-aws-region`
         - The result of this command should give a list (array) of `ecs.awsvpc-trunk-id` attributes for each ECS container instance.
-    - Try enabling the **AWSVPC Trunking** again using the AWS CLI:
-```
-aws ecs put-account-setting-default --name awsvpcTrunking --value enabled --region your-aws-region
-```
+    - Try enabling the **AWSVPC Trunking** again using the AWS CLI: `aws ecs put-account-setting-default --name awsvpcTrunking --value enabled --region your-aws-region`
     - Make sure the EC2 Launch Configuration being used by Amazon ECS uses any of the supported Compute types (see the list at https://docs.aws.amazon.com/AmazonECS/latest/developerguide/container-instance-eni.html#eni-trunking-supported-instance-types )
     - To find out which EC2 Launch Configuration is being used
       - Login to AWS Console.
@@ -319,112 +313,112 @@ NOTE: The steps below were done using the "classic" AWS console experience.
   - It's important to appropriately set the **Minimum capacity** to minimize "cold starts" (i.e. set Autoscaling Group Min. capacity > 0).
 <br />
 
-## Upload the container images for** `**frontend**` **,** `**backend-laravel**` **and** `**backend-nodejs**` **to Amazon ECR**
+### Upload the container images for** `frontend`, `backend-laravel` and `backend-nodejs` to Amazon ECR
 NOTE: Setting up an ECS Service requires a Task Definition pointing to a container image from a registry. This step is just for uploading the "initial" container images.
 
-*   Launch a Bash terminal and navigate to this POC's Git project repository.
-*   Build the "initial" `frontend` container image then push it to **Amazon ECR** by running the following commands:
-    *   `docker build -t _your_ECR_registry_name_/demo-github-aws-ci-cd:frontend-initial -f ci-cd/frontend-release.dockerfile .`
-    *   `docker push _your_ECR_registry_name_/demo-github-aws-ci-cd:frontend-initial`
-*   Build the "base" and "initial" `backend-laravel` container image then push it to **Amazon ECR.**
-    *   NOTE: Installing PHP and dependencies take a really long time so having a "base" image speeds up the build for the "initial" and subsequent "release" images.
-    *   Run the following
-        *   `docker build -t _your_ECR_registry_name_/demo-github-aws-ci-cd:laravel-base -f ci-cd/laravel-base.dockerfile .`
-        *   `docker push _your_ECR_registry_name_/demo-github-aws-ci-cd:laravel-base`
-        *   `docker build -t _your_ECR_registry_name_/demo-github-aws-ci-cd:laravel-initial -f ci-cd/laravel-release.dockerfile .`
-        *   `docker push _your_ECR_registry_name_/demo-github-aws-ci-cd:laravel-initial`
-*   Build the "initial" `backend-nodejs` container image then push it to **Amazon ECR**
-    *   `docker build -t _your_ECR_registry_name_/demo-github-aws-ci-cd:node-initial -f ci-cd/node-release.dockerfile .`
-    *   `docker push _your_ECR_registry_name_/demo-github-aws-ci-cd:node-initial`
+- Launch a Bash terminal and navigate to this POC's Git project repository.
+- Build the "initial" `frontend` container image then push it to **Amazon ECR** by running the following commands:
+  - `docker build -t your-ECR-registry-name/demo-github-aws-ci-cd:frontend-initial -f ci-cd/frontend-release.dockerfile .`
+  - `docker push your-ECR-registry-name/demo-github-aws-ci-cd:frontend-initial`
+- Build the "base" and "initial" `backend-laravel` container image then push it to **Amazon ECR.**
+  - NOTE: Installing PHP and dependencies take a really long time so having a "base" image speeds up the build for the "initial" and subsequent "release" images.
+  - Run the following
+    - `docker build -t your-ECR-registry-name/demo-github-aws-ci-cd:laravel-base -f ci-cd/laravel-base.dockerfile .`
+    - `docker push your-ECR-registry-name/demo-github-aws-ci-cd:laravel-base`
+    - `docker build -t your-ECR-registry-name/demo-github-aws-ci-cd:laravel-initial -f ci-cd/laravel-release.dockerfile .`
+    - `docker push your-ECR-registry-name/demo-github-aws-ci-cd:laravel-initial`
+  - Build the "initial" `backend-nodejs` container image then push it to **Amazon ECR**
+    - `docker build -t your-ECR-registry-name/demo-github-aws-ci-cd:node-initial -f ci-cd/node-release.dockerfile .`
+    - `docker push your-ECR-registry-name/demo-github-aws-ci-cd:node-initial`
+<br />
 
-****
-**Create the "initial" Task Definitions**
+### Create the "initial" Task Definitions
 
-*   Login to AWS Console.
-*   Under **Containers**, select **Elastic Container Service.**
-*   On the left nav menu, select **Task Definitions** then **Create new Task Definition.**
-    *   Set the following
-        *   Task definition name = `frontend`
-        *   Network mode = awsvpc
-    *   Click **Add Container** under **Container definitions.**
-        *   Set the following
-            *   Container name = `ar-frontend-nginx`
-            *   Image = `_your_ECR_registry_name_/demo-github-aws-ci-cd:frontend-initial`
-            *   Memory Limit = Hard Limit of 500MB.
-            *   Port mappings:
-                *   Container port: 443
-            *   Under **Advanced container configuration > Storage and Logging**
-                *   Enable **Log configuration** and keep the defaults
-                *   NOTE: Having this enabled will log container outputs to **AWS Cloudwatch** under **Logs** \> **Log groups** \> `/ecs/_task_Definition_Name_above_`\> **Log streams**
-        *   Click **Add**
-    *   Click **Create**
-*   Repeat the steps above for the other "initial" container images
+- Login to AWS Console.
+- Under **Containers**, select **Elastic Container Service.**
+- On the left nav menu, select **Task Definitions** then **Create new Task Definition.**
+  - Set the following
+    - Task definition name = `frontend`
+    - Network mode = awsvpc
+  - Click **Add Container** under **Container definitions.**
+    - Set the following
+      - Container name = `ar-frontend-nginx`
+      - Image = `your-ECR-registry-name/demo-github-aws-ci-cd:frontend-initial`
+      - Memory Limit = Hard Limit of 500MB.
+      - Port mappings:
+        - Container port: 443
+      - Under **Advanced container configuration > Storage and Logging**
+        - Enable **Log configuration** and keep the defaults
+        - NOTE: Having this enabled will log container outputs to **AWS Cloudwatch** under **Logs** > **Log groups** > `/ecs/taskDefinition-Name-above`> **Log streams**
+    - Click **Add**
+  - Click **Create**
+- Repeat the steps above for the other "initial" container images
+<br />
 
+### Create the ECS Services
 
-**Create the ECS Services**
+- Login to AWS Console.
+- Under **Containers**, select **Elastic Container Service.**
+- Select the `devactivityright` cluster created above.
+- Under **Services** tab, click **Create**
+  - Do the following
+    - Underneath **Capacity provider strategy** dropdown, click **Switch to launch type** then click **EC2** as the **Launch type.**
+      - NOTE: This has to be done as AWS has a bug with their UI where **Blue/green deployment** option couldn't be selected when using **Capacity providers.**
+    - Scroll down under **Deployments** section and select **Deployment type** as **Blue/green deployment.**
+    - Scroll back up on the screen and clicked **Switch to capacity provider strategy.**
+      - NOTE: At this point, the **Deployment type** should remain in **Blue/green deployment** and the radio button should still be greyed out.
+    - Set the following fields:
+      - **Task Definition = <**selected one of the names of the task definitions  (e.g. frontend) that were created previously>
+      - **Cluster** = `devactivityright`
+      - **Service name** = <set according to the task definition name but suffixed with `-svc` (e.g. backend-nodejs-svc)>
+      - **Number of tasks** = `1`
+      - Under **Deployments**, set **Service role for CodeDeploy** to the role created above `codedeploy-devactivityright-service-role`
+      - Click **Next step**
+    - Set the following fields
+      - **Cluster VPC** = `activityright-vpc`
+      - Select ALL the "private subnets" whose names are prefixed with `activityright-vpc-ecs-private-`
+      - **Security Groups** = `ActivityRight Staging Webservers`
+      - Load Balancer type = Application Load Balancer
+      - Load Balancer Name = `ActivityRight-DEV-ALB-ECS`
+      - Under **Container to load balance,** click **Add to load balancer** then set the following:
+        - Production listener port = 443:HTTPS
+        - Test listener port = 8443:HTTPS
+      - Under **Additional configuration**
+        - Select the **Target group 1 name** according to the service's `-target1` target group name created above (e.g. `dev-ar-ecs-frontend-target1` )
+        - Select the **Target group 2 name** according to the service's `-target2`target group name created above (e.g. `dev-ar-ecs-frontend-target2` )
+        - NOTE: If BOTH target group names expected are NOT appearing in the dropdowns, do the following
+          - Open a new browser tab.
+            - Go to the Application Load Balancer used for this cluster.
+            - Make sure the target groups are assigned as listeners to any of the Rules.
+          - Go back to the original tab.
+          - Click **Previous** then immediately proceed forward.
+    - Click **Next Step.**
+    - Skip Auto Scaling for now. Click **Next Step.**
+    - Clicked **Create Service.**
+      - NOTE: At this point, a **CodeDeploy application** along with a **Deployment Group** was also created.
+    - Repeat the steps above for the other ECS services.
+- NOTE: The next time the task definition of any of these services gets updated and assigned to them, a CodeDeploy process will get triggered.
+<br />
 
-*   Login to AWS Console.
-*   Under **Containers**, select **Elastic Container Service.**
-*   Select the `devactivityright` cluster created above.
-*   Under **Services** tab, click **Create**
-    *   Do the following
-        *   Underneath **Capacity provider strategy** dropdown, click **Switch to launch type** then click **EC2** as the **Launch type.**
-            *   NOTE: This has to be done as AWS has a bug with their UI where **Blue/green deployment** option couldn't be selected when using **Capacity providers.**
-        *   Scroll down under **Deployments** section and select **Deployment type** as **Blue/green deployment.**
-        *   Scroll back up on the screen and clicked **Switch to capacity provider strategy.**
-            *   NOTE: At this point, the **Deployment type** should remain in **Blue/green deployment** and the radio button should still be greyed out.
-        *   Set the following fields:
-            *   **Task Definition = <**selected one of the names of the task definitions  (e.g. frontend) that were created previously>
-            *   **Cluster** = `devactivityright`
-            *   **Service name** = <set according to the task definition name but suffixed with `-svc` (e.g. backend-nodejs-svc)>
-            *   **Number of tasks** = `1`
-            *   Under **Deployments**, set **Service role for CodeDeploy** to the role created above `codedeploy-devactivityright-service-role`
-            *   Click **Next step**
-        *   Set the following fields
-            *   **Cluster VPC** \= `activityright-vpc`
-            *   Select ALL the "private subnets" whose names are prefixed with `activityright-vpc-ecs-private-`
-            *   **Security Groups** = `ActivityRight Staging Webservers`
-            *   Load Balancer type = Application Load Balancer
-            *   Load Balancer Name = `ActivityRight-DEV-ALB-ECS`
-            *   Under **Container to load balance,** click **Add to load balancer** then set the following:
-                *   Production listener port = 443:HTTPS
-                *   Test listener port = 8443:HTTPS
-            *   Under **Additional configuration**
-                *   Select the **Target group 1 name** according to the service's `-target1` target group name created above (e.g. `dev-ar-ecs-frontend-target1` )
-                *   Select the **Target group 2 name** according to the service's `-target2`target group name created above (e.g. `dev-ar-ecs-frontend-target2` )
-                *   NOTE: If BOTH target group names expected are NOT appearing in the dropdowns, do the following
-                    *   Open a new browser tab.
-                        *   Go to the Application Load Balancer used for this cluster.
-                        *   Make sure the target groups are assigned as listeners to any of the Rules.
-                    *   Go back to the original tab.
-                    *   Click **Previous** then immediately proceed forward.
-        *   Click **Next Step.**
-        *   Skip Auto Scaling for now. Click **Next Step.**
-        *   Clicked **Create Service.**
-            *   NOTE: At this point, a **CodeDeploy application** along with a **Deployment Group** was also created.
-        *   Repeat the steps above for the other ECS services.
-*   NOTE: The next time the task definition of any of these services gets updated and assigned to them, a CodeDeploy process will get triggered.
-
-
-**Update Amazon CodeDeploy Deployment Groups' Reroute settings**
+### Update Amazon CodeDeploy Deployment Groups' Reroute settings
 NOTE: This POC uses the Blue/Green Deployment strategy. Right after creating the ECS Services above, corresponding **Deployment Groups** were also created in Amazon CodeDeploy. However, the settings being used are the default. These need to be adjusted so that traffic doesn't get rerouted automatically to the replacement tasks upon deployment.
 
-*   Login to AWS Console.
-*   Under **Developer Tools**, select **CodeDeploy.**
-*   On the left nav menu, select **Applications.**
-*   For each of these applications, select the **Deployment Group.**
-*   Click **Edit.**
-*   Under **Deployment settings**, do the following
-    *   Select **Specify when to reroute traffic** and set it to `1 day`
-    *   Under **Original revision termination**, set to `5 minutes`
-*   Click **Save changes.**
-*   NOTE: By doing this, the rerouting of production traffic can be controlled so that additional verification (such as manual UI testing) can be done. Since the max wait time is `1 day` only, failure to reroute within that specified time will trigger a rollback of the deployment. A rollback means that the ECS Service will be restored to the previous Task Definition versions and the "green" tasks will be terminated without the need to switch load balancer production traffic.
+- Login to AWS Console.
+- Under **Developer Tools**, select **CodeDeploy.**
+- On the left nav menu, select **Applications.**
+- For each of these applications, select the **Deployment Group.**
+- Click **Edit.**
+- Under **Deployment settings**, do the following
+  - Select **Specify when to reroute traffic** and set it to `1 day`
+  - Under **Original revision termination**, set to `5 minutes`
+- Click **Save changes.**
+- NOTE: By doing this, the rerouting of production traffic can be controlled so that additional verification (such as manual UI testing) can be done. Since the max wait time is `1 day` only, failure to reroute within that specified time will trigger a rollback of the deployment. A rollback means that the ECS Service will be restored to the previous Task Definition versions and the "green" tasks will be terminated without the need to switch load balancer production traffic.
+<br />
 
+### Additional notes
 
-**Additional notes**
-
-*   During deployments, the **GitHub Action** used in the workflow requires two types of files: **Task Definition** file and **Appspec** file.
-*   For this POC, these files are located under the `ci-cd` directory with the following filename formats:
-    *   For task definitions,`ecs-x-task-definition.json`
-    *   For Appspec, `codedeploy-x-appspec.json`
-    *   _where_ `_x_` _is the name of the software component being deployed._
+- During deployments, the **GitHub Action** used in the workflow requires two types of files: **Task Definition** file and **Appspec** file.
+- For this POC, these files are located under the `ci-cd` directory with the following filename formats:
+  - For task definitions,`ecs-x-task-definition.json`
+  - For Appspec, `codedeploy-x-appspec.json`
+  - where `x` is the name of the software component being deployed.
