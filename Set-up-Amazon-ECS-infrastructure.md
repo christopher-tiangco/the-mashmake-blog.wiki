@@ -7,6 +7,10 @@
 ## Additional Notes for this POC
 - Used the existing `activityright-vpc` AWS VPC.
 - Used the existing `ActivityRight Staging Webservers` security group.
+- During deployments, the **GitHub Action** used in the workflow requires two types of files: **Task Definition** file and **Appspec** file. These files are located under the `ci-cd` directory with the following filename formats:
+  - For task definitions,`ecs-x-task-definition.json`
+  - For Appspec, `codedeploy-x-appspec.json`
+  - where `x` is the name of the software component being deployed.
 
 ## Concepts / Terminologies
 - ECS Cluster
@@ -413,12 +417,3 @@ NOTE: This POC uses the Blue/Green Deployment strategy. Right after creating the
   - Under **Original revision termination**, set to `5 minutes`
 - Click **Save changes.**
 - NOTE: By doing this, the rerouting of production traffic can be controlled so that additional verification (such as manual UI testing) can be done. Since the max wait time is `1 day` only, failure to reroute within that specified time will trigger a rollback of the deployment. A rollback means that the ECS Service will be restored to the previous Task Definition versions and the "green" tasks will be terminated without the need to switch load balancer production traffic.
-<br />
-
-### Additional notes
-
-- During deployments, the **GitHub Action** used in the workflow requires two types of files: **Task Definition** file and **Appspec** file.
-- For this POC, these files are located under the `ci-cd` directory with the following filename formats:
-  - For task definitions,`ecs-x-task-definition.json`
-  - For Appspec, `codedeploy-x-appspec.json`
-  - where `x` is the name of the software component being deployed.
