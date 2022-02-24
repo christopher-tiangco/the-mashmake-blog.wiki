@@ -151,7 +151,7 @@
       - https://devactivityright.com/node-api
     - Make sure that the ones with the incremented version number are appearing on the following sites
       - https://devactivityright.com:8443
-      - https://api.devactivityright.com:8443>
+      - https://api.devactivityright.com:8443
       - https://devactivityright.com/api:8443
       - https://devactivityright.com/node-api:8443
   - Manually deploy to production infrastructure (Production traffic reroute) in Amazon CodeDeploy
