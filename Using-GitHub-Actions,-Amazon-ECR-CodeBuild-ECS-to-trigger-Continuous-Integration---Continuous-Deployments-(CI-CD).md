@@ -73,7 +73,7 @@
 
 ### Define infrastructure environment and global settings
 - Custom environment variables can be defined globally using the `env` section in the workflow.
-- Use GitHub Actions "string interpolation" syntax and the `env` object to use them. (e.g. `${{ env._environment_name_ }}` )
+- Use GitHub Actions "string interpolation" syntax and the `env` object to use them. (e.g. `${{ env.environment-variable-name }}` )
 - Set the following infrastructure environment variables accordingly:
   - `ECR_REGISTRY` is the Elastic Container Registry name used in a given AWS region.
   - `ECR_REPOSITORY` is the Elastic Container Registry image repository.
@@ -101,7 +101,7 @@
     - NOTE: If one of the dependent jobs fails, the job will not execute.
   - To use the output of any of the preceding jobs
     - Add `needs: [  job1, job2, ... ]`
-    - Use GitHub Actions "string interpolation" syntax. (e.g. `${{ needs._job1_.outputs._keyName_ }}` )
+    - Use GitHub Actions "string interpolation" syntax. (e.g. `${{ needs.job1.outputs.keyName }}` )
       - In the example above, `job1` has an `outputs` declaration for `keyName`
 - A step can be identified using a `name` and `id` but subsequent steps can only refer to it using the `id` .
 - A step can execute GitHub Actions by using the `uses` parameter.
